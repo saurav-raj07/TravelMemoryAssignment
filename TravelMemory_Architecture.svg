@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4b5563"/>
+    </marker>
+    <style>
+      .box { stroke-width: 2; rx: 14; }
+      .title { font: 700 20px Arial, sans-serif; fill: #111827; }
+      .text { font: 16px Arial, sans-serif; fill: #1f2937; }
+      .small { font: 14px Arial, sans-serif; fill: #374151; }
+      .line { stroke: #4b5563; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 9 7; }
+    </style>
+  </defs>
+  <rect width="1500" height="760" fill="#ffffff"/>
+  <text x="750" y="55" text-anchor="middle" class="title" font-size="28">TravelMemory AWS Deployment Architecture</text>
+
+  <rect x="45" y="300" width="175" height="90" class="box" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="132" y="335" text-anchor="middle" class="title">Users</text>
+  <text x="132" y="365" text-anchor="middle" class="text">Web browsers</text>
+
+  <rect x="300" y="275" width="230" height="140" class="box" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="415" y="310" text-anchor="middle" class="title">Cloudflare</text>
+  <text x="415" y="342" text-anchor="middle" class="text">DNS and proxy</text>
+  <text x="415" y="372" text-anchor="middle" class="small">tastekart.store</text>
+  <text x="415" y="395" text-anchor="middle" class="small">HTTP / HTTPS</text>
+
+  <rect x="620" y="250" width="270" height="190" class="box" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="755" y="290" text-anchor="middle" class="title">Application Load Balancer</text>
+  <text x="755" y="325" text-anchor="middle" class="text">travelmemoryLBR</text>
+  <text x="755" y="360" text-anchor="middle" class="small">HTTP listener: 80</text>
+  <text x="755" y="388" text-anchor="middle" class="small">HTTPS listener: 443</text>
+  <text x="755" y="416" text-anchor="middle" class="small">ACM certificate</text>
+
+  <rect x="980" y="145" width="230" height="130" class="box" fill="#f3e8ff" stroke="#9333ea"/>
+  <text x="1095" y="185" text-anchor="middle" class="title">EC2 VM1</text>
+  <text x="1095" y="218" text-anchor="middle" class="text">nginx :80</text>
+  <text x="1095" y="247" text-anchor="middle" class="small">PM2 / Node.js :3001</text>
+
+  <rect x="980" y="475" width="230" height="130" class="box" fill="#f3e8ff" stroke="#9333ea"/>
+  <text x="1095" y="515" text-anchor="middle" class="title">EC2 VM2</text>
+  <text x="1095" y="548" text-anchor="middle" class="text">nginx :80</text>
+  <text x="1095" y="577" text-anchor="middle" class="small">PM2 / Node.js :3001</text>
+
+  <rect x="1280" y="300" width="175" height="120" class="box" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="1367" y="338" text-anchor="middle" class="title">MongoDB Atlas</text>
+  <text x="1367" y="370" text-anchor="middle" class="text">TravelMemory data</text>
+  <text x="1367" y="398" text-anchor="middle" class="small">IP access rules</text>
+
+  <path d="M220 345 H300" class="line"/>
+  <text x="260" y="330" text-anchor="middle" class="small">DNS / HTTPS</text>
+  <path d="M530 345 H620" class="line"/>
+  <text x="575" y="330" text-anchor="middle" class="small">proxied traffic</text>
+  <path d="M890 325 H935 V210 H980" class="line"/>
+  <text x="935" y="190" text-anchor="middle" class="small">target group :80</text>
+  <path d="M890 365 H935 V540 H980" class="line"/>
+  <text x="935" y="505" text-anchor="middle" class="small">target group :80</text>
+  <path d="M1210 210 H1250 V350 H1280" class="line dashed"/>
+  <path d="M1210 540 H1250 V390 H1280" class="line dashed"/>
+
+  <rect x="430" y="610" width="640" height="70" class="box" fill="#fef3c7" stroke="#d97706"/>
+  <text x="750" y="640" text-anchor="middle" class="text">Security groups: ALB ports 80/443; EC2 application traffic from ALB;</text>
+  <text x="750" y="663" text-anchor="middle" class="small">SSH should be restricted to the administrator IP.</text>
+</svg>

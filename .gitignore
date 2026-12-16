@@ -80,6 +80,13 @@ web_modules/
 .env.production.local
 .env.local
 
+# Local and sensitive deployment files
+.DS_Store
+*.pem
+*.key
+*.p12
+*.crt
+
 # parcel-bundler cache (https://parceljs.org/)
 .cache
 .parcel-cache
